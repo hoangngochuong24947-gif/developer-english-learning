@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0003 - Superpowers 生产力课程路线</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink:#191714; --muted:#6f6257; --line:#ded6ca; --paper:#f7f2ea;
+      --surface:#fffcf7; --accent:#b85c38; --soft:#efe6da; --warn:#8a5a00;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.66 ui-serif, Georgia, "Times New Roman", "Songti SC", serif; }
+    main { max-width:900px; margin:0 auto; padding:56px 28px 72px; }
+    h1,h2,th,.rung b { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    h1 { margin:0 0 8px; font-size:34px; line-height:1.12; font-weight:680; letter-spacing:0; }
+    h2 { margin:34px 0 10px; padding-top:16px; border-top:1px solid var(--line); font-size:19px; font-weight:650; letter-spacing:0; }
+    p { margin:8px 0 12px; }
+    a { color:var(--accent); }
+    .meta { color:var(--muted); margin-bottom:24px; }
+    .mode,.task,.check { border:1px solid var(--line); border-radius:6px; padding:14px 16px; background:var(--surface); }
+    .mode strong,.task strong,.check strong { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin:12px 0; background:var(--surface); }
+    th,td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; }
+    th { text-align:left; background:var(--soft); }
+    code { background:var(--soft); padding:1px 5px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; }
+    ol,ul { padding-left:22px; }
+    li { margin:6px 0; }
+    .ladder { display:grid; grid-template-columns:repeat(4,minmax(140px,1fr)); gap:10px; margin:14px 0; }
+    .rung { border:1px solid var(--line); border-radius:6px; background:var(--surface); padding:12px; min-height:104px; }
+    .rung b { display:block; color:var(--accent); margin-bottom:4px; }
+    .small { color:var(--muted); font-size:14px; }
+    @media (max-width:760px) { main{padding:32px 16px 48px;} .ladder{grid-template-columns:1fr;} h1{font-size:28px;} }
+    @media print { body{background:#fff;} main{padding:0; max-width:none;} a{color:#000; text-decoration:none;} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Superpowers 生产力课程路线</h1>
+  <p class="meta">Lesson 0003 · 从“会叫 agent 做事”到“会设计 agent 工作系统”</p>
+
+  <section class="mode">
+    <strong>学习模式：</strong>
+    Understanding + Practice + Memory。你需要先理解 Superpowers 的流程骨架，再通过真实科研/开发任务练习每个技能；记忆目标不是背命令，而是闭卷判断“现在该用哪个技能”。
+  </section>
+
+  <h2>与 Mission 的关系</h2>
+  <p>你的 mission 是把 AI 工具、开发工作流、科研自动化和长期学习变成可执行系统。Superpowers 正好提供一套从想法、计划、实现、调试、验证、复盘到自定义技能的流程。课程会围绕三个真实 arena：材料机器学习复现、科研信息流压缩、个人 Codex/Claude Code 开发工作流。</p>
+
+  <h2>最小地图</h2>
+  <div class="ladder" aria-label="Superpowers curriculum stages">
+    <div class="rung"><b>1. 选对技能</b>bootstrap、skill map、触发判断。</div>
+    <div class="rung"><b>2. 设计任务</b>brainstorming、writing-plans、worktrees。</div>
+    <div class="rung"><b>3. 做出证据</b>TDD、debugging、verification、review。</div>
+    <div class="rung"><b>4. 放大能力</b>subagents、parallel agents、finish、writing-skills。</div>
+  </div>
+
+  <h2>12 节课程规划</h2>
+  <table>
+    <thead><tr><th>课次</th><th>目标技能</th><th>产出物</th><th>练习任务</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>using-superpowers</code></td><td>个人技能触发清单</td><td>给 5 个真实请求判断应触发哪些技能。</td></tr>
+      <tr><td>2</td><td><code>brainstorming</code></td><td>一个经确认的科研自动化设计</td><td>把“追踪热导率论文”问成带边界的需求。</td></tr>
+      <tr><td>3</td><td><code>using-git-worktrees</code></td><td>独立实验 worktree</td><td>为一个 GitHub 复现项目开隔离分支并跑基线检查。</td></tr>
+      <tr><td>4</td><td><code>writing-plans</code></td><td>2-5 分钟粒度实施计划</td><td>把论文表格抽取器拆成可交给 agent 的任务。</td></tr>
+      <tr><td>5</td><td><code>test-driven-development</code></td><td>先红后绿的小功能</td><td>先写失败测试，再实现 DOI/arXiv 字段解析。</td></tr>
+      <tr><td>6</td><td><code>systematic-debugging</code></td><td>根因记录</td><td>定位一个脚本、notebook 或依赖安装失败。</td></tr>
+      <tr><td>7</td><td><code>verification-before-completion</code></td><td>完成声明证据包</td><td>要求 agent 用命令输出、文件路径和链接证明结果。</td></tr>
+      <tr><td>8</td><td><code>requesting-code-review</code> + <code>receiving-code-review</code></td><td>review 处理记录</td><td>让 reviewer 找 bug，再逐条修复或解释。</td></tr>
+      <tr><td>9</td><td><code>executing-plans</code></td><td>批量执行日志</td><td>按计划分批推进一个小工具，每批停下来校验。</td></tr>
+      <tr><td>10</td><td><code>dispatching-parallel-agents</code></td><td>并行调研对比表</td><td>并行比较 DiffCSP、autoWTE、smol 的上手成本。</td></tr>
+      <tr><td>11</td><td><code>subagent-driven-development</code> + <code>finishing-a-development-branch</code></td><td>完整小 PR 或可丢弃实验分支</td><td>让子代理实现、复核、收尾一个最小功能。</td></tr>
+      <tr><td>12</td><td><code>writing-skills</code></td><td>你的第一个个人 skill</td><td>沉淀“材料论文复现 triage”或“周报到 lesson”技能。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>先主动尝试</h2>
+  <div class="task">
+    <strong>闭卷判断：</strong>
+    下面三个请求分别应该优先触发哪个 Superpowers 技能？
+    <ol>
+      <li>“我想做一个晶格热导率预测 baseline，但还没想清楚数据和验收条件。”</li>
+      <li>“测试失败了，你直接帮我修一下。”</li>
+      <li>“这个计划已经批准了，请按任务清单推进。”</li>
+    </ol>
+  </div>
+
+  <h2>答案与反馈</h2>
+  <div class="check">
+    <ol>
+      <li><code>brainstorming</code>：需求还不稳，先问清目标、边界、备选方案。</li>
+      <li><code>systematic-debugging</code>：不能先猜修复，要复现、定位、修根因、加防线。</li>
+      <li><code>executing-plans</code> 或 <code>subagent-driven-development</code>：取决于是否需要多代理拆分；都应跟随计划和验证。</li>
+    </ol>
+  </div>
+
+  <h2>本周最小行动</h2>
+  <p>选择一个 30-60 分钟任务：把“整理 5 篇晶格热导率 ML 论文”改写成 Superpowers 风格请求。要求包含目标、上下文、验收条件、禁止事项、验证证据。完成后让 agent 用 <code>brainstorming</code> 追问你一次，再生成 <code>writing-plans</code> 级别任务清单。</p>
+
+  <h2>主来源</h2>
+  <p>主来源：<a href="https://github.com/obra/superpowers">Superpowers GitHub README</a> 与 <a href="https://github.com/obra/superpowers/releases/tag/v6.1.0">v6.1.0 release notes</a>。本地速查：<a href="../reference/superpowers-skill-map.html">Superpowers 技能地图</a>。已学基础：<a href="0001-auditable-agent-workflow.html">0001 - 可审计 Agent 工作流</a>。</p>
+
+  <p class="small">如果你卡在“当前任务该触发哪个技能”，直接问 agent：请按 Superpowers 技能地图判断这个任务的下一步，并说明触发理由。</p>
+</main>
+</body>
+</html>

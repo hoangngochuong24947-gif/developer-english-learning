@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superpowers 技能地图</title>
+  <style>
+    :root { --ink:#191714; --muted:#6f6257; --line:#ded6ca; --accent:#b85c38; --soft:#efe6da; --paper:#f7f2ea; --surface:#fffcf7; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.58 ui-serif, Georgia, "Times New Roman", "Songti SC", serif; }
+    main { max-width:940px; margin:0 auto; padding:44px 24px 60px; }
+    h1,h2,th,.step { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    h1 { margin:0 0 6px; font-size:31px; line-height:1.14; font-weight:680; letter-spacing:0; }
+    h2 { margin:28px 0 10px; padding-top:14px; border-top:1px solid var(--line); font-size:18px; font-weight:650; letter-spacing:0; }
+    p { margin:6px 0 14px; color:var(--muted); }
+    a { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; background:var(--surface); margin:10px 0 18px; }
+    th,td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; }
+    th { background:var(--soft); text-align:left; }
+    code { background:var(--soft); padding:1px 5px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; }
+    .flow { display:grid; grid-template-columns:repeat(7,minmax(96px,1fr)); gap:8px; margin:12px 0 18px; }
+    .step { min-height:70px; border:1px solid var(--line); border-radius:6px; background:var(--surface); display:flex; align-items:center; justify-content:center; text-align:center; padding:8px; font-weight:650; }
+    .small { font-size:13px; color:var(--muted); }
+    @media (max-width:760px) { main{padding:32px 16px 48px;} .flow{grid-template-columns:1fr 1fr;} h1{font-size:27px;} }
+    @media print { body{background:#fff;} main{max-width:none;padding:0;} a{color:#000;text-decoration:none;} .flow{grid-template-columns:repeat(7,1fr);} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Superpowers 技能地图</h1>
+  <p>用于把 Codex 从“会写代码的聊天框”升级成可审计、可复盘、可长期改进的科研与开发工作流。</p>
+
+  <h2>主流程</h2>
+  <div class="flow" aria-label="Superpowers main workflow">
+    <div class="step">bootstrap<br><span class="small">先查技能</span></div>
+    <div class="step">brainstorming<br><span class="small">澄清意图</span></div>
+    <div class="step">worktrees<br><span class="small">隔离工作</span></div>
+    <div class="step">writing-plans<br><span class="small">拆成任务</span></div>
+    <div class="step">TDD / executing / subagents<br><span class="small">实施</span></div>
+    <div class="step">review<br><span class="small">找问题</span></div>
+    <div class="step">finish<br><span class="small">验证交付</span></div>
+  </div>
+
+  <h2>技能速查</h2>
+  <table>
+    <thead><tr><th>技能</th><th>何时使用</th><th>你的高价值练习</th></tr></thead>
+    <tbody>
+      <tr><td><code>using-superpowers</code></td><td>每次会话开始，建立“先查技能”的习惯。</td><td>让 agent 解释当前任务会触发哪些技能。</td></tr>
+      <tr><td><code>brainstorming</code></td><td>想法还模糊，准备做功能、实验或流程前。</td><td>把“做晶格热导率预测 baseline”问到可验收。</td></tr>
+      <tr><td><code>using-git-worktrees</code></td><td>要在不污染主工作区的情况下做实验或改代码。</td><td>给一个复现仓库开独立 worktree 做 baseline。</td></tr>
+      <tr><td><code>writing-plans</code></td><td>设计已确认，需要落成可执行任务清单。</td><td>把论文筛选自动化拆成 2-5 分钟任务。</td></tr>
+      <tr><td><code>executing-plans</code></td><td>已有计划，适合按批推进并人工检查。</td><td>执行一个小型数据清洗计划，每批验证。</td></tr>
+      <tr><td><code>subagent-driven-development</code></td><td>任务可拆分，适合让多个 fresh context 并行或接力。</td><td>让子代理分别查数据、代码、论文来源。</td></tr>
+      <tr><td><code>dispatching-parallel-agents</code></td><td>有 2 个以上互不依赖的探索任务。</td><td>并行比较 DiffCSP、autoWTE、smol 的复现成本。</td></tr>
+      <tr><td><code>test-driven-development</code></td><td>实现功能或修 bug 前。</td><td>给论文元数据抽取器先写失败测试。</td></tr>
+      <tr><td><code>systematic-debugging</code></td><td>遇到 bug、测试失败、结果异常。</td><td>定位一个 notebook 复现失败的最小根因。</td></tr>
+      <tr><td><code>verification-before-completion</code></td><td>准备宣布完成、修好、通过前。</td><td>要求 agent 提供命令、截图、文件路径证据。</td></tr>
+      <tr><td><code>requesting-code-review</code></td><td>实现后，合并或继续前。</td><td>让 reviewer 只报 bug、风险、缺测试。</td></tr>
+      <tr><td><code>receiving-code-review</code></td><td>收到 review 反馈后。</td><td>把每条反馈分成必须修、可讨论、拒绝并说明。</td></tr>
+      <tr><td><code>finishing-a-development-branch</code></td><td>任务完成，准备收尾。</td><td>选择 merge、PR、保留或丢弃实验分支。</td></tr>
+      <tr><td><code>writing-skills</code></td><td>重复任务已经稳定，值得沉淀成个人技能。</td><td>写一个“材料论文复现 triage”技能。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>版本状态</h2>
+  <p>本地 Codex superpowers 已更新到 <a href="https://github.com/obra/superpowers/releases/tag/v6.1.0">v6.1.0</a>。上游来源：<a href="https://github.com/obra/superpowers">obra/superpowers</a>。</p>
+  <p>关联 lesson：<a href="../lessons/0003-superpowers-productivity-curriculum.html">0003 - Superpowers 生产力课程路线</a></p>
+</main>
+</body>
+</html>

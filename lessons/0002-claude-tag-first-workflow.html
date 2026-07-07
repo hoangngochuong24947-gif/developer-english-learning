@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0002 - Claude Tag 第一条可关闭任务</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --paper: #fbfcfe;
+      --accent: #0f766e;
+      --soft: #e6f4f1;
+      --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; letter-spacing: 0; }
+    h2 { margin: 32px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 20px; letter-spacing: 0; }
+    p { margin: 8px 0 12px; }
+    a { color: var(--accent); }
+    .meta { color: var(--muted); margin-bottom: 24px; }
+    .mode, .task, .check, .prompt {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .mode strong, .task strong, .check strong { color: var(--accent); }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .node {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 76px;
+      background: #fff;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 650;
+    }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+    code, pre {
+      background: var(--soft);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+    }
+    code { padding: 1px 5px; }
+    pre { padding: 12px; overflow: auto; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #fff; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+    th { text-align: left; background: var(--soft); }
+    .small { color: var(--muted); font-size: 14px; }
+    @media (max-width: 720px) {
+      main { padding: 32px 16px 48px; }
+      .map { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { padding: 0; max-width: none; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Claude Tag 第一条可关闭任务</h1>
+  <p class="meta">Lesson 0002 · 把 Slack 里的 @Claude 用成团队 Agent，而不是聊天机器人</p>
+
+  <section class="mode">
+    <strong>学习模式：</strong>
+    Understanding + Practice。你需要先理解 Claude Tag 的身份、权限和工作面，再练习写一条能被完成、能被检查、能沉淀到团队记忆里的任务。
+  </section>
+
+  <h2>与 Mission 的关系</h2>
+  <p>你的长期目标是把 AI 工具变成可审计的科研和开发工作流。Claude Tag 的价值正好在这里：它把 Claude 放进 Slack 频道，用团队上下文、频道权限、工具连接和异步任务，把“个人问答”升级成“团队可追踪工作”。</p>
+
+  <h2>最小概念地图</h2>
+  <div class="map" aria-label="Claude Tag concept map">
+    <div class="node">Slack 频道</div>
+    <div class="node">频道身份</div>
+    <div class="node">工具权限</div>
+    <div class="node">异步执行</div>
+    <div class="node">线程验收</div>
+  </div>
+  <p>你不是“给 Claude 发消息”，而是在一个频道里启动一个带身份、权限、记忆和审计轨迹的任务线程。</p>
+
+  <h2>你先主动判断</h2>
+  <div class="task">
+    <strong>30 秒判断：</strong>
+    下面三个请求，哪个适合放在频道里 tag Claude？
+    <ol>
+      <li>“帮我整理我下午的私人日程。”</li>
+      <li>“把这个 bug 线程复现一下，修好后开 draft PR，CI 绿了再提醒。”</li>
+      <li>“帮我写一封私下发给导师的邮件。”</li>
+    </ol>
+    <p>答案是 2。频道适合共享任务、团队可见结果、需要 GitHub/CI 等频道级工具的工作；私人任务应该放 DM。</p>
+  </div>
+
+  <h2>你需要知道的事实</h2>
+  <table>
+    <thead><tr><th>事实</th><th>怎么用</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Tag 当前面向 Team / Enterprise beta，工作在 Slack。</td><td>个人计划用户不要把它当成立刻可用的个人功能；先确认组织是否开通。</td></tr>
+      <tr><td>频道里的 Claude 使用组织身份和管理员配置的工具，不使用你的个人连接器。</td><td>先问 <code>@Claude what can you access from this channel?</code>，再交任务。</td></tr>
+      <tr><td>DM 里的 Claude 使用你的个人 Claude 账号和个人连接器。</td><td>私人日程、私人材料、个人草稿放 DM。</td></tr>
+      <tr><td>频道任务应该有 Done 条件。</td><td>“调研一下”太松；“给出三种方案并推荐一种，附来源链接”可关闭。</td></tr>
+      <tr><td>Claude Tag 有频道记忆。</td><td>用 <code>remember for this channel</code> 保存格式、口吻、来源要求；定期检查记忆。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>第一条可关闭任务</h2>
+  <p>如果你有 Claude Tag 权限，先在一个低风险测试频道运行：</p>
+  <pre>@Claude what can you access from this channel?</pre>
+  <p>然后运行一条有边界的任务：</p>
+  <pre>@Claude catch me up on this channel since Monday. Return three sections: decisions, open questions, and action items. Include links to the source messages where possible.</pre>
+  <p>它好在四点：限定时间窗、限定输出结构、要求来源、结果可以由你快速检查。</p>
+
+  <h2>把它迁移到你的科研/开发场景</h2>
+  <table>
+    <thead><tr><th>场景</th><th>提示词</th><th>验收</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>AI 工具周报</td>
+        <td><code>@Claude summarize this week's AI tool links in this channel. Group by coding agents, research automation, and materials ML. End with three actions.</code></td>
+        <td>分组正确；每条有链接；最后有行动建议。</td>
+      </tr>
+      <tr>
+        <td>论文讨论转计划</td>
+        <td><code>@Claude turn this thread into a reading plan: papers mentioned, claims to verify, missing datasets, and one next experiment.</code></td>
+        <td>每篇论文可追溯；实验足够小。</td>
+      </tr>
+      <tr>
+        <td>代码 bug</td>
+        <td><code>@Claude in owner/repo, reproduce the bug in this thread, fix it, and open a draft PR. Done means CI is green and the PR links back here.</code></td>
+        <td>PR 存在；CI 输出可见；线程有反链。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>检索练习</h2>
+  <div class="check">
+    <p><strong>闭卷回答：</strong></p>
+    <ol>
+      <li>Claude Tag 频道任务和 DM 任务最大的身份差异是什么？</li>
+      <li>为什么第一条任务应该问 “what can you access from this channel?”</li>
+      <li>把“帮我看看这个 PR”改写成一条有 Done 条件的 Claude Tag 任务。</li>
+    </ol>
+  </div>
+
+  <h2>主来源</h2>
+  <p>官方来源：<a href="https://www.anthropic.com/news/introducing-claude-tag">Anthropic 发布文章</a>、<a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">What is Claude Tag?</a>、<a href="https://claude.com/docs/claude-tag/users/getting-started">Get started</a>、<a href="https://claude.com/docs/claude-tag/users/good-habits">Good habits</a>、<a href="https://claude.com/docs/claude-tag/users/prompt-library">Prompt library</a>。速查表：<a href="../reference/claude-tag-cheatsheet.html">Claude Tag 速查表</a>。</p>
+
+  <p class="small">如果你有 Slack/Claude Team 环境，下一步可以把你的真实频道名和目标告诉 agent，让它帮你写一组 pilot 提示词和管理员权限清单。</p>
+</main>
+</body>
+</html>

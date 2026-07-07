@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Tag 速查表</title>
+  <style>
+    :root { --ink:#1f2933; --muted:#52606d; --line:#d9e2ec; --accent:#0f766e; --soft:#e6f4f1; --warn:#8a5a00; }
+    body { margin:0; color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#fbfcfe; }
+    main { max-width:940px; margin:0 auto; padding:40px 22px; }
+    h1 { margin:0 0 6px; font-size:30px; letter-spacing:0; }
+    h2 { margin:26px 0 10px; font-size:18px; border-top:1px solid var(--line); padding-top:14px; }
+    p { color:var(--muted); margin:6px 0 16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; margin:10px 0 16px; }
+    th,td { border:1px solid var(--line); padding:9px 10px; vertical-align:top; }
+    th { background:var(--soft); text-align:left; }
+    code { background:var(--soft); padding:1px 5px; border-radius:5px; }
+    .warn { color:var(--warn); }
+    a { color:var(--accent); }
+    @media print { body{background:#fff;} main{max-width:none;padding:0;} a{color:#000;text-decoration:none;} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Claude Tag 速查表</h1>
+  <p>Claude Tag 是 Anthropic 在 Slack 里提供的团队共享 Claude。核心不是“聊天机器人”，而是一个有频道身份、工具权限、记忆和审计记录的异步 teammate。</p>
+
+  <h2>先判断你能不能用</h2>
+  <table>
+    <thead><tr><th>问题</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Pro/Max 能直接用吗？</td><td>不能使用频道版 Claude Tag；官方写的是 Team / Enterprise beta。</td></tr>
+      <tr><td>在哪个平台？</td><td>当前是 Slack。旧 Claude in Slack 会在 2026-08-03 切到 Claude Tag。</td></tr>
+      <tr><td>谁能设置？</td><td>Claude 组织 Primary Owner / Owner；Slack 侧也需要 workspace admin 安装或配对。</td></tr>
+      <tr><td>钱怎么算？</td><td>频道里 tag Claude 由组织付费；DM 使用个人 Claude 账号能力和额度。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>第一次使用</h2>
+  <table>
+    <thead><tr><th>目标</th><th>可复制提示词</th></tr></thead>
+    <tbody>
+      <tr><td>把 Claude 加入频道</td><td><code>/invite @Claude</code></td></tr>
+      <tr><td>确认权限</td><td><code>@Claude what can you access from this channel?</code></td></tr>
+      <tr><td>低风险试跑</td><td><code>@Claude catch me up on this channel since Monday.</code></td></tr>
+      <tr><td>建立频道习惯</td><td><code>@Claude remember for this channel: keep replies short, and always include a link to the source.</code></td></tr>
+      <tr><td>查看记忆</td><td><code>@Claude what do you remember about this channel?</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>频道 vs DM</h2>
+  <table>
+    <thead><tr><th>用频道</th><th>用 DM</th></tr></thead>
+    <tbody>
+      <tr><td>团队共享任务、需要大家看见过程和结果。</td><td>个人任务、私密材料、个人日程或个人连接器。</td></tr>
+      <tr><td>Claude 使用管理员给这个频道配置的工具、仓库和服务账号。</td><td>Claude 使用你的个人 Claude 账号、个人连接器和额度。</td></tr>
+      <tr><td>适合：bug triage、PR 跟进、频道总结、项目状态、把讨论变成文档。</td><td>适合：个人准备、私有草稿、个人资料查询。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>好任务公式</h2>
+  <p><strong>一句话公式：</strong>目标 + 范围 + 输出格式 + Done 条件 + 是否需要人类确认。</p>
+  <table>
+    <thead><tr><th>类型</th><th>模板</th></tr></thead>
+    <tbody>
+      <tr><td>频道总结</td><td><code>@Claude summarize what I missed last week, grouped by topic, with open decisions at the top.</code></td></tr>
+      <tr><td>讨论转文档</td><td><code>@Claude turn this thread into a one-page decision doc: what we decided, options rejected, and why.</code></td></tr>
+      <tr><td>修 bug</td><td><code>@Claude in owner/repo, reproduce the bug in this thread, fix it, and open a draft PR. Done means CI is green and the PR links back here.</code></td></tr>
+      <tr><td>看 PR</td><td><code>@Claude watch PR #482 in owner/repo. When CI finishes, post the result here, and tag me if anything failed.</code></td></tr>
+      <tr><td>科研组会</td><td><code>@Claude turn this thread into a reading plan: papers mentioned, claims to verify, and one next experiment.</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>风险清单</h2>
+  <table>
+    <thead><tr><th>风险</th><th>控制动作</th></tr></thead>
+    <tbody>
+      <tr><td>权限过宽</td><td>先在私有 pilot 频道测试；只给必要仓库和工具；敏感连接放到私有频道 scope。</td></tr>
+      <tr><td>任务无边界</td><td>每个任务写 Done 条件；没有可验证终点时，把任务改成问题。</td></tr>
+      <tr><td>结果没人审</td><td>新频道先要求 Claude 贴来源、测试输出、diff 或 PR 链接，不要自动合并。</td></tr>
+      <tr><td>记忆污染</td><td>定期问 <code>what do you remember about this channel?</code>，错误时明确要求 forget/update。</td></tr>
+      <tr><td>费用失控</td><td>组织级和频道级 spend limit 都设置；定期看 usage analytics。</td></tr>
+    </tbody>
+  </table>
+
+  <p>关联 lesson：<a href="../lessons/0002-claude-tag-first-workflow.html">0002 - Claude Tag 第一条可关闭任务</a></p>
+</main>
+</body>
+</html>

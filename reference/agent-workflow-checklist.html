@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 工作流速查清单</title>
+  <style>
+    :root { --ink:#1f2933; --muted:#52606d; --line:#d9e2ec; --accent:#0f766e; --soft:#e6f4f1; }
+    body { margin:0; color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#fbfcfe; }
+    main { max-width:900px; margin:0 auto; padding:40px 22px; }
+    h1 { margin:0 0 6px; font-size:30px; letter-spacing:0; }
+    h2 { margin:26px 0 10px; font-size:18px; border-top:1px solid var(--line); padding-top:14px; }
+    p { color:var(--muted); margin:6px 0 16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border:1px solid var(--line); padding:9px 10px; vertical-align:top; }
+    th { background:var(--soft); text-align:left; }
+    code { background:var(--soft); padding:1px 5px; border-radius:5px; }
+    a { color:var(--accent); }
+    @media print { body{background:#fff;} main{max-width:none;padding:0;} a{color:#000;text-decoration:none;} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Agent 工作流速查清单</h1>
+  <p>用于 Codex、Claude Code、科研自动化、GitHub 项目复现。目标是让 AI 产物可检查、可复现、可接续。</p>
+
+  <h2>任务启动前</h2>
+  <table>
+    <thead><tr><th>检查项</th><th>写法</th></tr></thead>
+    <tbody>
+      <tr><td>目标</td><td>“生成 <code>weekly-ai-efficiency-report/YYYY-MM-DD.md</code>，包含来源索引和 3 个行动建议。”</td></tr>
+      <tr><td>验收条件</td><td>列 3-5 条可判断的结果，避免“尽量详细”“帮我看看”。</td></tr>
+      <tr><td>允许来源</td><td>明确 URL、目录、论文、仓库；科研任务必须优先官方或原始来源。</td></tr>
+      <tr><td>禁止事项</td><td>例如不要编造引用、不要覆盖已有 mission、不要扩展长期信息源。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>执行过程中</h2>
+  <table>
+    <thead><tr><th>检查项</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>上下文已读取</td><td>列出读过的文件、feed、仓库、论文。</td></tr>
+      <tr><td>产物落盘</td><td>优先生成文件、表格、脚本、issue、PR，而不是只给聊天答案。</td></tr>
+      <tr><td>关键事实可追溯</td><td>每个事实有 URL、commit、论文 DOI/arXiv、命令输出或本地路径。</td></tr>
+      <tr><td>失败也记录</td><td>来源无法访问、RSS 缺失、项目不成熟，都要记录在报告里。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>结束前</h2>
+  <table>
+    <thead><tr><th>检查项</th><th>最小动作</th></tr></thead>
+    <tbody>
+      <tr><td>验证</td><td>运行测试、打开 HTML、检查链接、复核来源数量。</td></tr>
+      <tr><td>复盘</td><td>写一条 learning record：为什么选这个概念，下次推进什么。</td></tr>
+      <tr><td>下步任务</td><td>给出一个 30-60 分钟能完成的小实验。</td></tr>
+    </tbody>
+  </table>
+
+  <p>关联 lesson：<a href="../lessons/0001-auditable-agent-workflow.html">0001 - 可审计 Agent 工作流</a></p>
+</main>
+</body>
+</html>

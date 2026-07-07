@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0001 - 可审计 Agent 工作流</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --paper: #fbfcfe;
+      --accent: #0f766e;
+      --soft: #e6f4f1;
+      --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 32px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+    p { margin: 8px 0 12px; }
+    a { color: var(--accent); }
+    .meta {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .mode, .task, .check {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .mode strong, .task strong, .check strong { color: var(--accent); }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .node {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 72px;
+      background: #fff;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 650;
+    }
+    .arrow {
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      margin-top: -4px;
+    }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+    code {
+      background: var(--soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    th { text-align: left; background: var(--soft); }
+    .small { color: var(--muted); font-size: 14px; }
+    @media (max-width: 720px) {
+      main { padding: 32px 16px 48px; }
+      .map { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+    @media print {
+      body { background: #fff; }
+      main { padding: 0; max-width: none; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>可审计 Agent 工作流</h1>
+  <p class="meta">Lesson 0001 · 用 Codex / Claude Code 提升科研和开发效率的最小工作流</p>
+
+  <section class="mode">
+    <strong>学习模式：</strong>
+    Understanding + Practice + Research。你需要先理解为什么“聊天式使用 AI”不够，再练习把一个科研/开发任务变成可检查的工作流；它直接服务于 AI 辅助科研和材料机器学习任务复现。
+  </section>
+
+  <h2>与 Mission 的关系</h2>
+  <p>你的目标不是收集更多 AI 工具，而是把 AI 变成能稳定提高效率的研究助手。可审计工作流让每次 agent 帮你做的事都留下证据：它读了什么、改了什么、怎么验证、下次如何接着做。</p>
+
+  <h2>极简概念地图</h2>
+  <div class="map" aria-label="Agent workflow concept map">
+    <div class="node">目标</div>
+    <div class="node">上下文</div>
+    <div class="node">执行</div>
+    <div class="node">验证</div>
+    <div class="node">复盘</div>
+  </div>
+  <p class="arrow">目标定义验收条件 → 上下文限制输入 → 执行产出文件 → 验证给出证据 → 复盘沉淀下一步</p>
+
+  <h2>先主动尝试</h2>
+  <div class="task">
+    <strong>任务：</strong>
+    想象你要让 Codex 帮你“整理晶格热导率预测论文”。先不要让它开始搜。请你先写下 3 条验收条件：
+    <ol>
+      <li>最终必须生成什么文件？</li>
+      <li>每篇论文必须抽取哪些字段？</li>
+      <li>你如何判断 agent 没有编造来源？</li>
+    </ol>
+  </div>
+
+  <h2>阻塞点讲解</h2>
+  <p>多数人使用 AI 低效，不是因为模型不够强，而是任务没有被设计成可检查系统。一个可审计 agent 任务至少包含五个字段：</p>
+  <table>
+    <thead>
+      <tr><th>字段</th><th>要写清楚什么</th><th>科研例子</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>目标</td><td>任务完成后世界有什么变化</td><td>得到 5 篇热导率 ML 论文的对比表</td></tr>
+      <tr><td>上下文</td><td>允许使用的来源、目录、代码、约束</td><td>只用论文官网、arXiv、GitHub 原仓库</td></tr>
+      <tr><td>执行</td><td>要求 agent 产出文件或命令，而不是只聊天</td><td>生成 <code>papers/lattice-kappa-table.md</code></td></tr>
+      <tr><td>验证</td><td>如何证明结果可信</td><td>每行必须有 DOI/arXiv/GitHub 链接</td></tr>
+      <tr><td>复盘</td><td>下次如何继续</td><td>记录哪些模型值得复现，哪些数据集缺失</td></tr>
+    </tbody>
+  </table>
+  <p>这也解释了为什么本周的 GitHub 雷达重点看 <a href="https://github.com/ReinaMacCredy/maestro">maestro</a> 和 <a href="https://github.com/max-sixty/worktrunk">worktrunk</a>：它们都在把 agent 工作从“单次对话”推向“可追踪任务系统”。</p>
+
+  <h2>检索练习</h2>
+  <div class="check">
+    <p><strong>闭卷回答：</strong></p>
+    <ol>
+      <li>可审计 Agent 工作流的 5 个节点是什么？</li>
+      <li>为什么“最终必须生成文件”通常比“解释一下”更可靠？</li>
+      <li>在晶格结构生成任务里，你会把哪些内容列为验证证据？</li>
+    </ol>
+  </div>
+
+  <h2>Feynman 输出任务</h2>
+  <p>用 120-180 字向一个刚开始用 AI 做科研的同学解释：为什么每个 Codex / Claude Code 任务都应该有验收条件和验证证据。不要使用“提升效率”这个空泛词，必须举一个材料科学例子。</p>
+
+  <h2>主来源</h2>
+  <p>本课主来源：<a href="https://www.piglei.com/articles/a-simple-ai-coding-guide-for-engineers/">Piglei：《一份关于 AI 编程的简明行为指南》</a>。延伸参考：<a href="https://github.com/openai/codex">OpenAI Codex</a>、<a href="https://github.com/anthropics/claude-code">Anthropic Claude Code</a>、<a href="https://github.com/ReinaMacCredy/maestro">maestro</a>。</p>
+
+  <p class="small">如果你卡在验收条件、验证方式或科研任务拆分上，可以直接向 agent 追问，让它把你的任务改写成可审计工作流。</p>
+</main>
+</body>
+</html>
